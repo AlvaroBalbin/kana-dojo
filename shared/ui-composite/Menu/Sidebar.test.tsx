@@ -108,3 +108,24 @@ describe('Sidebar storage restoration', () => {
     });
   });
 });
+
+describe('Sidebar desktop collapse button', () => {
+  it('stays reachable ahead of the secondary nav sections instead of trailing a long list', async () => {
+    const { container, getByText } = render(<Sidebar />);
+
+    await waitFor(() => {
+      expect(container.querySelector('#main-sidebar')).toBeTruthy();
+    });
+
+    const collapseButton = container.querySelector(
+      'button[aria-label="Collapse sidebar"]',
+    );
+    const academyHeading = getByText('Academy');
+
+    expect(collapseButton).toBeTruthy();
+    expect(
+      collapseButton!.compareDocumentPosition(academyHeading) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+});
